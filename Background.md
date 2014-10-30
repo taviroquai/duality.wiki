@@ -1,0 +1,39 @@
+# Why another PHP framework?
+**It is possible to have a small framework with the most common variety of services?**  
+Yes it is. 
+
+**But what makes Duality better than other PHP frameworks?**  
+It's small which means less memory and processing consumption. It offers a variety of services which means less dependencies from other libraries.
+
+# Features
+1. Developed using high quality standards as OOP, PSR-2, Composer, phpunit, codesniffer and phpDocumentor
+2. Structures and Services (duality universe philosophy)
+3. App DI Container. Flexibility to integrate other services
+4. No imposition on templating library
+
+## OOP, PSR-2, Composer, phpunit, codesniffer and phpDocumentor
+Duality micro framework is developed using the most recent technologies
+as PHP Object Oriented Programming approach. Composer as dependency manager.
+Codesniffer and phpunit to maintain code quality. PhpDocumentor to validate doc blocks.
+All code should consider PSR-2 conventions.
+
+## Structures and Services
+All code is organized into to categories: structures and services  
+Structures define data limits and validation  
+Services are Core/User code that responds to requests  
+
+## App DI Container
+App is an high level DI container that gives flexibility to the user to register their services.
+It also can provide a variety of common services used in web development, as:
+auth, cache, http client, db, locale, mailer, paginator, http server, session, validator and security
+
+Usage example:
+```php
+    $app->register('service', function() {
+        return new MyService();
+    }, $cacheable = true);
+    $app->call('service');
+```
+
+## No template engine imposition
+It's up to you to choose the best template engine for the project and development team.
