@@ -61,7 +61,9 @@ Example:
 *Note: use Entity to populate your Model with properties Storage*  
 Example:
 ```php
-    class MyModel extends \Duality\Structure\Entity
+    use \Duality\Structure\Entity;
+
+    class MyModel extends Entity
     {
         protected $config = array(
             'properties' => array('id', 'name')
