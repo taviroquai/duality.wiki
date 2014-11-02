@@ -13,6 +13,8 @@
 11. HTTP Server service - easy to deal with URI routes and HTTP request/responses
 12. Session service - Native and Array
 13. Validation service - easy to deal with custom input validation
+14. Security service - allows to create hash and filter user input
+15. Performance service - easy to check application performance
 
 ## Auth Service
 *Note: the storage callback should just return true/false*  
@@ -124,7 +126,7 @@ Example:
 ```php
     $session = $app->call('session')
     $session->put('__lastError', 'Invalid input');
-    $error = $$session->pull('__lastError');
+    $error = $session->pull('__lastError');
 ```
 
 ## Validation Service
@@ -147,4 +149,24 @@ Example:
     );
     $app->call('validator')->validateAll($rules);
     $messages = $app->call('validator')->getMessages();
+```
+
+## Security Service
+*Note: please especify the hash algorithm in configuration*  
+Example:
+```php
+    $security = $app->call('security');
+    // On initializing, http request (if any) params becomes filtered
+    $result = $security->encrypt('dummy'); // Creates an hash using the algo specified by configuration
+```
+
+## Performance Service
+Example:
+```php
+    $performance = $app->call('performance'); // resets checkpoints storage
+    // Do something...
+    $performance->checkpoint('after something');
+    $total = $performance->getCurrentTime();
+    $performance->asArray(); // Returns all checkpoints time
+    $performance->reset(); // resets checkpoints
 ```
