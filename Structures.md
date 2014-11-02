@@ -1,7 +1,7 @@
 # Structures
 
 # Table structure
-*TODO: create alias function to reduce verbosity for adding data to table*
+*TODO: create alias function to reduce verbosity for adding data to table*  
 Example:
 ```php
     use Duality\Structure\Property;
@@ -58,7 +58,7 @@ Example:
 ```
 
 ## Entity structure
-*Note: use Entity to populate your Model with properties Storage*
+*Note: use Entity to populate your Model with properties Storage*  
 Example:
 ```php
     class MyModel extends \Duality\Structure\Entity
@@ -70,7 +70,7 @@ Example:
 ```
 
 ## HtmlDoc structure
-*Note: simple template engine based on DOM*
+*Note: simple template engine based on DOM*  
 Example:
 ```php
     use Duality\Structure\HtmlDoc;
