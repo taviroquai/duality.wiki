@@ -90,6 +90,7 @@ Example:
 Example:
 ```php
     use Duality\Structure\Url;
+    
     $url = new Url('https://user@domain.com:8080/uri?query#fragment');
     // url is now validated and splitten in parts
     echo $url; // Reconstructs full URL as string
