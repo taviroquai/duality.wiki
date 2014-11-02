@@ -4,7 +4,7 @@
 3. Create a **composer.json** file and paste the composer.json configuration
 4. In the console, install dependencies with **composer**: php composer.phar install
 5. Enable mod rewrite on Apache webserver for your application directory
-6. Create an **.htaccess** file and paste the .htacces configuration provided
+6. Create an **.htaccess** file and paste the .htaccess configuration provided
 7. Open in browser http://localhost/application-folder
 
 ## index.php
