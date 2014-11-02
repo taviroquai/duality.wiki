@@ -25,7 +25,7 @@ Services are Core/User code that responds to requests
 ## App DI Container
 App is an high level DI container that gives flexibility to the user to register their services.
 It also can provide a variety of common services used in web development, as:
-auth, cache, http client, db, locale, mailer, paginator, http server, session, validator and security
+auth, cache, http client, db, locale, mailer, paginator, http server, session, validator, security and performance
 
 Usage example:
 ```php
