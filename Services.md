@@ -1,0 +1,149 @@
+# Services
+
+1. Auth service - Uses Session service
+2. Cache service - based on APCu
+3. HTTP Client - based on cURL to make HTTP requests
+4. Command line for non-web tasks - ie. database tasks
+5. Database service - MySql and SQLite. TODO: PostgreSQL
+6. Localization service - based on Intl php extension
+7. Logger service - based on file stream
+8. Mail service - PHPMailer
+9. Paginator service - easy to deal with page numbers and page urls
+10. SSH service - easy to run commands on remote machines
+11. HTTP Server service - easy to deal with URI routes and HTTP request/responses
+12. Session service - Native and Array
+13. Validation service - easy to deal with custom input validation
+
+## Auth Service
+*Note: the storage callback should just return true/false*
+Example:
+```php
+    $app->call('auth')->login($user, $pass, function($user, $pass) use ($app) {
+        $users = $app->call('db')
+            ->getTable('users')
+            ->find(0, 1, 'email = ? and pass = ?', array($user, $pass))
+            ->toArray();
+        return (boolean) count($users);
+    });
+```
+
+## Cache Service
+
+Example:
+```php
+    $app->call('cache')->put('key', 'value', 'timestamp');
+```
+
+## HTTP Client
+
+Example:
+```php
+    $client = $app->call('client');
+    $client->execute($client->createRequest('http://google.com'));
+```
+
+## Command-line for non-web tasks
+*Note: not in the framework. Only in the demo*
+Example:
+```
+    php cmd.php db:seed
+```
+
+## Database Service
+*Note: MySql and SQLite*
+Example:
+```php
+    $table = $app->call('db')->getTable('user');
+    $filter = new \Duality\Structure\Database\Filter($table);
+    $items = $table->filter($filter->limit(10, 0))->toArray();
+```
+
+## Localization Service
+*Note: depends on intl extension*
+Example:
+```php
+    $term = $app->call('locale')
+        ->setLocale('pt_PT')
+        ->translate('key', array(), 'en_US');
+```
+
+## Logger Service
+*Note: file logger*
+Example:
+```php
+    $app->call('logger')->log('my message');
+```
+
+## Mailer Service
+*Note: based on PHPMailer*
+Example:
+```php
+    $callback = function($result, $mailer) {};
+    $app->call('mailer')
+        ->setSMTP('smtp.google.com', 'user', 'pass')
+        ->to('admin@domain.com')
+        ->subject('My subject')
+        ->body('Mail content...')
+        ->send($callback);
+```
+
+## Paginator Service
+*Note: it uses the server service to retrieve the page request param*
+Example:
+```php
+    $pager = $app->call('paginator')
+        ->config($url, $totalItems, $itemsPerPage);
+    $pager->getCurrentOffset();
+    $pager->getTotalPages();
+    $pager->getPageLink($pageNumber);
+```
+
+## SSH Service
+*Note: dependes on ssh2 extension*
+Example:
+```php
+    $remote = $app->call('ssh');
+    $remote->connect($host, $user, $pass);
+    $remote->execute('ls');
+```
+
+## HTTP Server Service
+
+Example:
+```php
+    $server = $app->call('server');
+    $server->setHome(function(&$req, &$res) {
+        $res->setContent('Hello Duality!');
+    });
+```
+
+## Session Service
+*Note: to use native PHP session, set the service to 'Duality\Service\Session\Native' in your config/app.php file*
+Example:
+```php
+    $session = $app->call('session')
+    $session->put('__lastError', 'Invalid input');
+    $error = $$session->pull('__lastError');
+```
+
+## Validation Service
+*Note: validation rules are: required|number|alpha|email|equals:value|password|length:min:max|between:min:max*
+Example:
+```php
+    $rules = array(
+        'email' => array(
+            'value' => $request->getParam('email'),
+            'rules' => 'required|email',
+            'fail'  => 'Invalid email address',
+            'info'  => 'Email is valid'
+        ),
+        'pass'  => array(
+            'value' => $request->getParam('pass'),
+            'rules' => 'required|password',
+            'fail'  => 'Invalid password: minimum 6 characters, with numbers, small and capital letters.',
+            'info'  => 'Password is valid'  
+        )
+    );
+    $app->call('validator')->validateAll($rules);
+    $messages = $app->call('validator')->getMessages();
+```
