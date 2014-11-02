@@ -88,18 +88,18 @@
         'timezone' => 'Europe/Lisbon'
     ),
 
-    // Server Example: $app->call('server')->getRequestFromGlobals();
+    // HTTP Server
     'server' => array(
         'url' => '/duality-demo',
         'hostname' => 'localhost'
     ),
 
-    // Logger Example: $app->call('logger')->log('My message!');
+    // Logger
     'logger' => array(
         'buffer' => './data/logs.txt'
     ),
 
-    // Database Example: $app->call('db')->reloadFromConfig();
+    // Database
         'db' => array(
             'dsn' => 'sqlite:./data/db.sqlite',
             'user' => 'root',
@@ -107,19 +107,13 @@
             'schema' => 'data/schema.php'
     ),
 
-    // Security Example: $password = $app->encrypt('password');
+    // Security
     'security' => array(
         'salt' => 'secret!',
         'hash' => 'sha256'
     ),
 
-    /* Mailer SMTP Example: 
-     * $app->call('mailer')
-     *	->to('address@mail.com')
-     * 	->subject('Test')
-     *	->body('<p>OK!</p>')
-     *	->send(function($result) { echo $result; });
-     */
+    // Uses PHPMailer 
     'mailer' => array(
         'from' => array('email' => 'no-reply@domain.com', 'name' => 'Duality Mailer'),
         'smtp' => array(
@@ -132,7 +126,7 @@
         )
     ),
 
-    // Remote Example: php cmd.php ssh:localhost:ls
+    // Remote
     'remote' => array(
         'localhost' => array(
             'username' => '',
