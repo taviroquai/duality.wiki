@@ -20,13 +20,15 @@
 *Note: the storage callback should just return true/false*  
 Example:
 ```php
-    $app->call('auth')->login($user, $pass, function($user, $pass) use ($app) {
+    $storage = function($user, $pass) use ($app)
+    {
         $users = $app->call('db')
             ->getTable('users')
             ->find(0, 1, 'email = ? and pass = ?', array($user, $pass))
             ->toArray();
         return (boolean) count($users);
-    });
+    };
+    $app->call('auth')->login($user, $pass, $storage);
 ```
 
 ## Cache Service
