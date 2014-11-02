@@ -5,7 +5,7 @@
 4. In the console, install dependencies with **composer**: php composer.phar install
 5. Enable mod rewrite on Apache webserver for your application directory
 6. Create an **.htaccess** file and paste the .htaccess configuration provided
-7. Optional: move configuration to a file ie. config/app.php
+7. Optional: move configuration to a file ie. **config/app.php**
 8. Open in browser http://localhost/duality-demo
 
 ## index.php
