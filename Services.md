@@ -15,7 +15,7 @@
 13. Validation service - easy to deal with custom input validation
 
 ## Auth Service
-*Note: the storage callback should just return true/false*
+*Note: the storage callback should just return true/false*  
 Example:
 ```php
     $app->call('auth')->login($user, $pass, function($user, $pass) use ($app) {
@@ -43,14 +43,15 @@ Example:
 ```
 
 ## Command-line for non-web tasks
-*Note: not in the framework. Only in the demo*
+*Note: not in the framework. Only in the demo*  
 Example:
 ```
     php cmd.php db:seed
 ```
 
 ## Database Service
-*Note: MySql and SQLite*
+*Note: MySql and SQLite*  
+*Todo: PostgreSQL*  
 Example:
 ```php
     $table = $app->call('db')->getTable('user');
@@ -59,7 +60,7 @@ Example:
 ```
 
 ## Localization Service
-*Note: depends on intl extension*
+*Note: depends on intl extension*  
 Example:
 ```php
     $term = $app->call('locale')
@@ -68,14 +69,14 @@ Example:
 ```
 
 ## Logger Service
-*Note: file logger*
+*Note: file logger*  
 Example:
 ```php
     $app->call('logger')->log('my message');
 ```
 
 ## Mailer Service
-*Note: based on PHPMailer*
+*Note: based on PHPMailer*  
 Example:
 ```php
     $callback = function($result, $mailer) {};
@@ -88,7 +89,7 @@ Example:
 ```
 
 ## Paginator Service
-*Note: it uses the server service to retrieve the page request param*
+*Note: it uses the server service to retrieve the page request param*  
 Example:
 ```php
     $pager = $app->call('paginator')
@@ -99,7 +100,7 @@ Example:
 ```
 
 ## SSH Service
-*Note: dependes on ssh2 extension*
+*Note: dependes on ssh2 extension*  
 Example:
 ```php
     $remote = $app->call('ssh');
@@ -118,7 +119,7 @@ Example:
 ```
 
 ## Session Service
-*Note: to use native PHP session, set the service to 'Duality\Service\Session\Native' in your config/app.php file*
+*Note: to use native PHP session, set the service to 'Duality\Service\Session\Native' in your config/app.php file*  
 Example:
 ```php
     $session = $app->call('session')
@@ -127,7 +128,7 @@ Example:
 ```
 
 ## Validation Service
-*Note: validation rules are: required|number|alpha|email|equals:value|password|length:min:max|between:min:max*
+*Note: validation rules are: required|number|alpha|email|equals:value|password|length:min:max|between:min:max*  
 Example:
 ```php
     $rules = array(
