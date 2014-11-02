@@ -33,7 +33,9 @@ Example:
 
 Example:
 ```php
-    $app->call('cache')->put('key', 'value', 'timestamp');
+    $cache = $app->call('cache');
+    $cache->put('key', 'value', 'timestamp');
+    $value = $cache->pull('key');
 ```
 
 ## HTTP Client
