@@ -68,7 +68,7 @@
 </IfModule>
 ```
 
-## Example of a full configuration config/app.php
+## config/app.php
 
 ```php
 
@@ -82,17 +82,17 @@
     // Define local configuration
     return array(
 
+    // HTTP Server
+    'server' => array(
+        'url' => '/duality-demo',
+        'hostname' => 'localhost'
+    ),
+
     // Localization configuration
     'locale' => array(
         'default' => 'en_US',
         'dir' => './data/lang',
         'timezone' => 'Europe/Lisbon'
-    ),
-
-    // HTTP Server
-    'server' => array(
-        'url' => '/duality-demo',
-        'hostname' => 'localhost'
     ),
 
     // Logger
