@@ -100,11 +100,11 @@
     ),
 
     // Database
-        'db' => array(
-            'dsn' => 'sqlite:./data/db.sqlite',
-            'user' => 'root',
-            'pass' => 'toor',
-            'schema' => 'data/schema.php'
+    'db' => array(
+        'dsn' => 'sqlite:./data/db.sqlite',
+        'user' => 'root',
+        'pass' => 'toor',
+        'schema' => 'data/schema.php'
     ),
 
     // Security
