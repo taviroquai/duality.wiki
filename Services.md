@@ -58,8 +58,10 @@ Example:
 *Todo: PostgreSQL*  
 Example:
 ```php
+    use Duality\Structure\Database\Filter;
+
     $table = $app->call('db')->getTable('user');
-    $filter = new \Duality\Structure\Database\Filter($table);
+    $filter = new Filter($table);
     $items = $table->filter($filter->limit(10, 0))->toArray();
 ```
 
