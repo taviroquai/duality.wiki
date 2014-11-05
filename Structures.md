@@ -1,9 +1,8 @@
 # Structures
 
 # Table structure
-
+*Note: database table inherits methods from this class*  
 Example:
-*Note: database table inherits methods from this class*
 ```php
     use Duality\Structure\Table;
     
