@@ -4,12 +4,14 @@
 
 Example:
 ```php
+    $table = new \Duality\Structure\Table();
+    $table->addColumn(new Property('dummy'));
+    
     $data = array(
         1 => array('dummy' => 'value')
     );
-    $column = new Property('dummy');
-    $table->addColumn($column);
     $table->importArray($data);
+    
     $csv = $table->toCSV();
     $data = $table->toArray();
 ```
