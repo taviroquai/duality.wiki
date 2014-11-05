@@ -1,21 +1,17 @@
 # Structures
 
 # Table structure
-*TODO: create alias function to reduce verbosity for adding data to table*  
+
 Example:
 ```php
-    use Duality\Structure\Property;
-    use Duality\Structure\TableRow as Row;
-    use Duality\Structure\Table;
-    
-    $property = new Property('column1');
-    $table = new Table();
-    $table->addColumn($property);
-    $row = new Row($table);
-    $row->addData($property, 'value');
-    $table->addRow($row);
-    $table->removeColumn('password');
-    $items = $table->toArray();
+    $data = array(
+        1 => array('dummy' => 'value')
+    );
+    $column = new Property('dummy');
+    $table->addColumn($column);
+    $table->importArray($data);
+    $csv = $table->toCSV();
+    $data = $table->toArray();
 ```
 
 ## File structure
