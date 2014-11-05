@@ -40,7 +40,8 @@ Example:
 
 Example:
 ```php
-    $http = $app->call('server')->getResponse();
+    use Duality\Structure\Http\Response;
+    $http = new Response();
     $http->setHeaders(
         array('Content-Type', 'text/html')
     );
@@ -54,7 +55,14 @@ Example:
             'secure'    => true
         )
     ));
+    $http->setContent('My new response!');
     $app->call('server')->send($http);
+    
+    $request = $app->call('server')->getRequestFromGlobals($_SERVER, $_REQUEST);
+    $request->isAjax();
+    $request->hasParam('param');
+    $value = $request->getParam('param');
+    $input = $request->getParams();
 ```
 
 ## Entity structure
