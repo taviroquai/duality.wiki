@@ -16,19 +16,19 @@
 14. Security service - allows to create hash and filter user input
 15. Performance service - easy to check application performance
 
-## Auth Service
+## Auth Database Service
 *Note: the storage callback should just return true/false*  
 Example:
 ```php
-    $storage = function($user, $pass) use ($app)
-    {
-        $users = $app->call('db')
-            ->getTable('users')
-            ->find(0, 1, 'email = ? and pass = ?', array($user, $pass))
-            ->toArray();
-        return (boolean) count($users);
-    };
-    $app->call('auth')->login($user, $pass, $storage);
+    $config = array(
+        'auth' => array(
+            'table' => 'dummy', // the database table
+            'user' => 'email',  // the username field
+            'pass' => 'pass'    // the password field
+        )
+    );
+    // ...
+    $app->call('auth')->login($user, $pass);
 ```
 
 ## Cache Service
