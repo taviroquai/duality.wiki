@@ -4,7 +4,9 @@
 
 Example:
 ```php
-    $table = new \Duality\Structure\Table();
+    use Duality\Structure\Table;
+    
+    $table = new Table();
     $table->addColumn(new Property('dummy'));
     
     $data = array(
