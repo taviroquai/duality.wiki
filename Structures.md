@@ -3,6 +3,7 @@
 # Table structure
 
 Example:
+*Note: database table inherits methods from this class*
 ```php
     use Duality\Structure\Table;
     
