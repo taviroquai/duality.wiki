@@ -17,7 +17,7 @@
 15. Performance service - easy to check application performance
 
 ## Auth Database Service
-*Note: the storage callback should just return true/false*  
+ 
 Example:
 ```php
     $config = array(
@@ -34,8 +34,8 @@ Example:
     $username = $auth->whoAmI();
 ```
 
-## LDAP Database Service
-*Note: the storage callback should just return true/false*  
+## Auth LDAP Service
+*Note: requires ldap extension*  
 Example:
 ```php
     $config = array(
