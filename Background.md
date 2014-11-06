@@ -1,6 +1,6 @@
 # Why another PHP framework?
 **It is possible to have a small framework with the most common variety of services?**  
-Yes it is. 
+Yes it is. Duality has 39 classes (aprox. 1600 LOC) implementing 15 common services used in Web development.
 
 **But what makes Duality better than other PHP frameworks?**  
 It's small which means less memory and processing consumption. It offers a variety of services which means less dependencies from other libraries.
