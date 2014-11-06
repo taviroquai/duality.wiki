@@ -133,6 +133,12 @@
             'username' => '',
             'password' => ''
         )
+    ),
+
+    // Services
+    'services' => array(
+        'session' => '\Duality\Service\Session\Native',
+        'auth'    => '\Duality\Service\Auth\LDAP'
     )
     );
 ```
