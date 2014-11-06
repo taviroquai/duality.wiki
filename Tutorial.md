@@ -34,7 +34,7 @@
         $res->setContent('Hello World!');
     });
         
-    // Finally, tell server to start listening
+    // Finally, tell server to execute HTTP request
     $app->call('server')->listen();
 ```
 
