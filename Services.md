@@ -48,7 +48,11 @@ Example:
 Example:
 ```php
     $client = $app->call('client');
-    $client->execute($client->createRequest('http://google.com'));
+    $request = $client->createRequest('http://google.com');
+    $response = $client->execute($request);
+    $httpCode = $response->getStatus();
+    $headers = $response->getHeaders();
+    $body = $response->getContent();
 ```
 
 ## Command-line for non-web tasks
