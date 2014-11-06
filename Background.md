@@ -3,7 +3,8 @@
 Yes it is. Duality has 39 classes (aprox. 1600 LOC) implementing 15 common services used in Web development.
 
 **But what makes Duality better than other PHP frameworks?**  
-It's small which means less memory and processing consumption. It offers a variety of services which means less dependencies from other libraries.
+It's small which means less memory and processing consumption. It offers a variety of services which means less dependencies from other libraries.  
+Plus, it does not forces you to use a defined directory structure, neither to force MVC. MVC is a layer that you MAY create above Duality (look at the [demo](https://github.com/taviroquai/duality-demo)). Although, it is a good pratice to organize your app into a directory structure and to use separation of concerns, rather than MVC.
 
 # Features
 1. Developed using high quality standards as OOP, PSR-2, Composer, phpunit, codesniffer and phpDocumentor
