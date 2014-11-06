@@ -72,6 +72,11 @@ Example:
     $table = $app->call('db')->getTable('user');
     $filter = new Filter($table);
     $items = $table->filter($filter->limit(10, 0))->toArray();
+    
+    $record = array('id' => 1, 'email' => 'dummy3');
+    $table->add($record); // Insert
+    $table->set($record['id'], $record); // Update
+    $table->remove($id); // Delete
 ```
 
 ## Localization Service
