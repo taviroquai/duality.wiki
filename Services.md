@@ -34,6 +34,20 @@ Example:
     $username = $auth->whoAmI();
 ```
 
+## LDAP Database Service
+*Note: the storage callback should just return true/false*  
+Example:
+```php
+    $config = array(
+        'services' => array(
+            'auth'  => '\Duality\Service\Auth\LDAP'
+        ),
+        'auth' => array(
+            'host' => 'localhost'
+        )
+    );
+```
+
 ## Cache Service
 
 Example:
