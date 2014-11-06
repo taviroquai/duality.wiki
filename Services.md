@@ -16,6 +16,25 @@
 14. Security service - allows to create hash and filter user input
 15. Performance service - easy to check application performance
 
+## Default services aliases
+*Note: The same as $app->call('service_name') but with type-hinting*  
+```php
+$app->getDb();           // Get database service
+$app->getLogger();       // [self-explained]
+$app->getSecurity();
+$app->getValidator();
+$app->getSession();
+$app->getAuth();
+$app->getCache();
+$app->getMailer();
+$app->getPaginator();
+$app->getSSH();
+$app->getServer();
+$app->getLocale();
+$app->getCmd();
+$app->getClient();
+$app->getPerformance();
+```
 ## Auth Database Service
  
 Example:
