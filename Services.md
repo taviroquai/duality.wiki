@@ -28,7 +28,10 @@ Example:
         )
     );
     // ...
-    $app->call('auth')->login($user, $pass);
+    $auth = $app->call('auth');
+    $auth->login($user, $pass);
+    $auth->isLogged();
+    $username = $auth->whoAmI();
 ```
 
 ## Cache Service
