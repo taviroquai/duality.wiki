@@ -22,21 +22,27 @@
     // Load dependencies
     require_once './vendor/autoload.php';
         
-    // Tell what our application uses
+    // Tell we need the application DIC
     use Duality\App;
       
-    // Create a new application container
+    // Create a new application by giving the application directory
+    // All relative paths are based on this application directory
     $app = new App(dirname(__FILE__), $config);
-     
+
+    // Get HTTP server service
+    $server = $app->call('server'); 
+
     // Define default route
-    $app->call('server')->setHome(function(&$req, &$res) {
+    $server->setHome(function(&$req, &$res) {
        
+        // Remember that $app is accessible here with $this->app
+
         // Tell response what is the output
         $res->setContent('Hello World!');
     });
         
     // Finally, tell server to execute HTTP request
-    $app->call('server')->listen();
+    $server->listen();
 ```
 
 ## composer.json
@@ -76,7 +82,7 @@
     error_reporting(E_ALL);
     ini_set('display_errors', true);
 
-    // Configure autoloaders
+    // Configure autoloaders here or in index.php
     require_once './vendor/autoload.php';
     require_once './src/autoload.php';
 
