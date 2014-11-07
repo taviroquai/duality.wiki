@@ -11,6 +11,7 @@
 ## index.php
 ```php
     // Include local configuration
+    // Optional: $config = include('config/app.php');
     $config = array(
     'server' => array(
             'url' => '/duality-demo',
