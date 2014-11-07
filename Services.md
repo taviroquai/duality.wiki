@@ -72,8 +72,9 @@ Example:
 Example:
 ```php
     $cache = $app->call('cache');
-    $cache->put('key', 'value', 'timestamp');
-    $value = $cache->pull('key');
+    $cache->put('key', 'value', 'timestamp'); // Puts a value into cache
+    $cache->has('key'); // Returns true or false
+    $value = $cache->pull('key'); // Gets and removes value from cache
 ```
 
 ## HTTP Client
@@ -82,10 +83,10 @@ Example:
 ```php
     $client = $app->call('client');
     $request = $client->createRequest('http://google.com');
-    $response = $client->execute($request);
-    $httpCode = $response->getStatus();
-    $headers = $response->getHeaders();
-    $body = $response->getContent();
+    $response = $client->execute($request); // Returns \Duality\Structure\Http\Response
+    $httpCode = $response->getStatus(); // Returns integer
+    $headers = $response->getHeaders(); // Returns array
+    $body = $response->getContent(); // Returns string
 ```
 
 ## Command-line for non-web tasks
@@ -116,28 +117,44 @@ Example:
 *Note: depends on intl extension*  
 Example:
 ```php
-    $term = $app->call('locale')
-        ->setLocale('pt_PT')
-        ->translate('key', array(), 'en_US');
+    $locale = $app->call('locale')
+    $locale->setLocale('pt_PT'); // Sets current locale
+    $term = $locale->translate('key', array(), 'en_US'); // Translate 'key'
 ```
 
 ## Logger Service
 *Note: file logger*  
 Example:
 ```php
-    $app->call('logger')->log('my message');
+    $app->call('logger')->log('my message'); // Adds a message to logger
 ```
 
 ## Mailer Service
 *Note: based on PHPMailer*  
 Example:
 ```php
+   $config = array(
+        'mailer' => array(
+             'from' => array('email' => 'no-reply@domain.com', 'name' => 'Duality Mailer'),
+             'smtp' => array(
+                 'host' => 'smtp.gmail.com',
+                 'user' => 'username',
+                 'pass' => 'password',
+                 'encr' => 'tls',
+                 'port' => 587,
+                 'dbgl' => 0
+             )
+        )
+    );
+
+    // Get mailer
+    $mailer = $app->call('mailer');
+    
+    // Send
     $callback = function($result, $mailer) {};
-    $app->call('mailer')
-        ->setSMTP('smtp.google.com', 'user', 'pass')
-        ->to('admin@domain.com')
+    $mailer->to('admin@domain.com')
         ->subject('My subject')
-        ->body('Mail content...')
+        ->body('Mail content...') // Here you can pass some object that has __toString()
         ->send($callback);
 ```
 
@@ -145,11 +162,15 @@ Example:
 *Note: it uses the server service to retrieve the page request param*  
 Example:
 ```php
-    $pager = $app->call('paginator')
-        ->config($url, $totalItems, $itemsPerPage);
-    $pager->getCurrentOffset();
-    $pager->getTotalPages();
-    $pager->getPageLink($pageNumber);
+    $pager = $app->call('paginator');
+
+    // Configure
+    $pager->config($url, $totalItems, $itemsPerPage);
+
+    // Use it!
+    $pager->getCurrentOffset(); // Calculates current item offset
+    $pager->getTotalPages();  // Calculates total pages
+    $pager->getPageLink($pageNumber); // Creates a page url
 ```
 
 ## SSH Service
@@ -157,8 +178,12 @@ Example:
 Example:
 ```php
     $remote = $app->call('ssh');
-    $remote->connect($host, $user, $pass);
-    $remote->execute('ls');
+    try {
+        $remote->connect($host, $user, $pass);
+        $remote->execute('ls');
+    } catch (\DualityException $e) {
+        // Catch error
+    }
 ```
 
 ## HTTP Server Service
@@ -166,9 +191,14 @@ Example:
 Example:
 ```php
     $server = $app->call('server');
+
+    // Set callback
     $server->setHome(function(&$req, &$res) {
         $res->setContent('Hello Duality!');
     });
+
+    // Or point to a controller
+    $server->addRoute('/^\/my/route$/', '\MyNamespace\MyController@myAction');
 ```
 
 ## Session Service
@@ -176,8 +206,9 @@ Example:
 Example:
 ```php
     $session = $app->call('session')
-    $session->put('__lastError', 'Invalid input');
-    $error = $session->pull('__lastError');
+    $session->put('__lastError', 'Invalid input'); // Remember value
+    $error = $session->get('__lastError'); // Retrieve value
+    $error = $session->pull('__lastError'); // Retrieve value and forget
 ```
 
 ## Validation Service
@@ -188,8 +219,8 @@ Example:
         'email' => array(
             'value' => $request->getParam('email'),
             'rules' => 'required|email',
-            'fail'  => 'Invalid email address',
-            'info'  => 'Email is valid'
+            'fail'  => 'Invalid email address', // Give the fail message
+            'info'  => 'Email is valid' // Give the success message
         ),
         'pass'  => array(
             'value' => $request->getParam('pass'),
@@ -198,14 +229,22 @@ Example:
             'info'  => 'Password is valid'  
         )
     );
-    $app->call('validator')->validateAll($rules);
-    $messages = $app->call('validator')->getMessages();
+    $app->call('validator')->validateAll($rules); // Calculate validation
+    $result = $app->call('validator')->ok(); // Returns true or false
+    $messages = $app->call('validator')->getMessages(); // Returns validation messages
 ```
 
 ## Security Service
 *Note: please especify the hash algorithm in configuration*  
 Example:
 ```php
+    $config = array(
+        'security' => array(
+             'salt' => 'secret!',
+             'hash' => 'sha256'
+	)
+    );
+    // ...
     $security = $app->call('security');
     // On initializing, http request (if any) params becomes filtered
     $result = $security->encrypt('dummy'); // Creates an hash using the algo specified by configuration
@@ -216,8 +255,8 @@ Example:
 ```php
     $performance = $app->call('performance'); // resets checkpoints storage
     // Do something...
-    $performance->checkpoint('after something');
-    $total = $performance->getCurrentTime();
-    $performance->asArray(); // Returns all checkpoints time
-    $performance->reset(); // resets checkpoints
+    $performance->checkpoint('after something'); // Adds a result entry
+    $total = $performance->getCurrentTime(); // Returns total time
+    $performance->asArray(); // Returns all checkpoints entries
+    $performance->reset(); // resets checkpoints storage
 ```
