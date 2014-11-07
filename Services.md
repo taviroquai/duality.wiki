@@ -117,9 +117,9 @@ Example:
 *Note: depends on intl extension*  
 Example:
 ```php
-    $locale = $app->call('locale')
-    $locale->setLocale('pt_PT'); // Sets current locale
-    $term = $locale->translate('key', array(), 'en_US'); // Translate 'key'
+    $l = $app->call('locale'); // get localization service
+    $l->setLocale('pt_PT'); // Sets current locale
+    $term = $l->t('key', array(), 'en_US'); // Translate 'key'
 ```
 
 ## Logger Service
