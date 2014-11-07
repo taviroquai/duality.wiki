@@ -48,9 +48,9 @@ Example:
     );
     // ...
     $auth = $app->call('auth');
-    $auth->login($user, $pass);
-    $auth->isLogged();
-    $username = $auth->whoAmI();
+    $auth->login($user, $pass); // if logged, adds a session key
+    $auth->isLogged(); // Returns true or false
+    $username = $auth->whoAmI(); // Returns logged username or false
 ```
 
 ## Auth LDAP Service
