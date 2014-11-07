@@ -7,15 +7,15 @@ Example:
     use Duality\Structure\Table;
     
     $table = new Table();
-    $table->addColumn(new Property('dummy'));
+    $table->addColumn(new Property('dummy')); // Tell which columns the table has
     
     $data = array(
         1 => array('dummy' => 'value')
     );
-    $table->importArray($data);
+    $table->importArray($data); // Loads data into table
     
-    $csv = $table->toCSV();
-    $data = $table->toArray();
+    $csv = $table->toCSV(); // Exports as CSV
+    $data = $table->toArray(); // Returns as array
 ```
 
 ## File structure
@@ -25,15 +25,15 @@ Example:
     use Duality\Structure\File\ImageFile;
     use Duality\Structure\File\StreamFile;
 
-    $file = new ImageFile('path/to/image.jpg');
-    $file->saveThumb('path/to/thumb.jpg', $size = 60);
+    $file = new ImageFile('path/to/image.jpg'); // Creates instance
+    $file->saveThumb('path/to/thumb.jpg', $size = 60); // Save thumb image
 
-    $file = new StreamFile('path/to/stream');
-    $file->open('r+b');
-    $file->load(function($chunk) {
+    $file = new StreamFile('path/to/stream'); // Creates instance
+    $file->open('r+b'); // Opens file
+    $file->load(function($chunk) { // Give callback on load
         // Whatever... chunk is a 4096 bits
     });
-    $file->close();
+    $file->close(); // Close file
 ```
 
 ## HTTP structure
@@ -41,10 +41,16 @@ Example:
 Example:
 ```php
     use Duality\Structure\Http\Response;
-    $http = new Response();
+
+    // Creates instance
+    $http = new Response(); 
+
+    // Set headers
     $http->setHeaders(
         array('Content-Type', 'text/html')
     );
+
+    // Set cookies
     $http->setCookies(array(
         array(
             'name'      => 'duality',
@@ -55,14 +61,19 @@ Example:
             'secure'    => true
         )
     ));
+
+    // Set content
     $http->setContent('My new response!');
+
+    // Finally send response
     $app->call('server')->send($http);
     
+    // Populates request with global values
     $request = $app->call('server')->getRequestFromGlobals($_SERVER, $_REQUEST);
-    $request->isAjax();
-    $request->hasParam('param');
-    $value = $request->getParam('param');
-    $input = $request->getParams();
+    $request->isAjax(); // Returns true or false
+    $request->hasParam('param');  // Returns true or false
+    $value = $request->getParam('param'); // Returns the param of false
+    $input = $request->getParams(); // Returns an array of all input params
 ```
 
 ## Entity structure
@@ -85,14 +96,15 @@ Example:
 ```php
     use Duality\Structure\HtmlDoc;
 
+    // Create document
     $doc = HtmlDoc::createFromFilePath('./data/template.html');
+
+    // Add HTML
     $doc->appendTo(
         '//div[@class="page-header"]',
         '<h1 id="title">Welcome to Duality!</h1>'
     );
-    $app->call('server')
-        ->getResponse()
-        ->setContent($doc->save());
+    $html = $doc->save()); // Returns the full document
 ```
 
 ## URL structure
@@ -102,6 +114,6 @@ Example:
     use Duality\Structure\Url;
     
     $url = new Url('https://user@domain.com:8080/uri?query#fragment');
-    // url is now validated and splitten in parts
+    // url is now validated and splitten in parts; otherwise false
     echo $url; // Reconstructs full URL as string
 ```
