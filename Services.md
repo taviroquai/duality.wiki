@@ -1,20 +1,20 @@
 # Services
 
 1. Auth (database and ldap) service - Uses Session service
-2. Cache service - based on APCu
-3. HTTP Client - based on cURL to make HTTP requests
-4. Command line for non-web tasks - ie. database tasks
-5. Database service - MySql and SQLite. TODO: PostgreSQL
-6. Localization service - based on Intl php extension
-7. Logger service - based on file stream
-8. Mail service - PHPMailer
-9. Paginator service - easy to deal with page numbers and page urls
-10. SSH service - easy to run commands on remote machines
-11. HTTP Server service - easy to deal with URI routes and HTTP request/responses
-12. Session service - Native and Array
-13. Validation service - easy to deal with custom input validation
-14. Security service - allows to create hash and filter user input
-15. Performance service - easy to check application performance
+2. [Cache](#cache-service) service - based on APCu
+3. [HTTP Client](#http-client) - based on cURL to make HTTP requests
+4. [Command line for non-web tasks](#command-line-for-non-web-tasks) - ie. database tasks
+5. [Database](#database-service) service - MySql and SQLite. TODO: PostgreSQL
+6. [Localization](#localization-service) service - based on Intl php extension
+7. [Logger](#logger-service) service - based on file stream
+8. [Mail](#mailer-service) service - PHPMailer
+9. [Paginator](#paginator-service) service - easy to deal with page numbers and page urls
+10. [SSH](#ssh-service) service - easy to run commands on remote machines
+11. [HTTP Server](#http-server-service) service - easy to deal with URI routes and HTTP request/responses
+12. [Session](#session-service) service - Native and Array
+13. [Validation](#validation-service) service - easy to deal with custom input validation
+14. [Security](#security-service) service - allows to create hash and filter user input
+15. [Performance](#performance-service) service - easy to check application performance
 
 ## Default services aliases
 *Note: The same as $app->call('service_name') but with type-hinting*  
