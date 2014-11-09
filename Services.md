@@ -248,7 +248,7 @@ Example:
         'security' => array(
              'salt' => 'secret!',
              'hash' => 'sha256'
-	)
+        )
     );
     // ...
     $security = $app->call('security');
