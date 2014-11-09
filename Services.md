@@ -205,6 +205,12 @@ Example:
 *Note: to use native PHP session, set the service to 'Duality\Service\Session\Native' in your config/app.php file*  
 Example:
 ```php
+    $config = array(
+        'services' => array(
+            'session'  => '\Duality\Service\Session\Native'
+        )
+    );
+    // ...
     $session = $app->call('session')
     $session->put('__lastError', 'Invalid input'); // Remember value
     $error = $session->get('__lastError'); // Retrieve value
