@@ -1,6 +1,6 @@
 # Services
 
-1. Auth (database and ldap) service - Uses Session service
+1. Auth ([database](#auth-database-service) and [ldap](#auth-ldap-service)) service - Uses Session service
 2. [Cache](#cache-service) service - based on APCu
 3. [HTTP Client](#http-client) - based on cURL to make HTTP requests
 4. [Command line for non-web tasks](#command-line-for-non-web-tasks) - ie. database tasks
