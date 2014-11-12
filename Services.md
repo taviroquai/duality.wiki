@@ -221,23 +221,17 @@ Example:
 *Note: validation rules are: required|number|alpha|email|equals:value|password|length:min:max|between:min:max*  
 Example:
 ```php
-    $rules = array(
-        'email' => array(
-            'value' => $request->getParam('email'),
-            'rules' => 'required|email',
-            'fail'  => 'Invalid email address', // Give the fail message
-            'info'  => 'Email is valid' // Give the success message
-        ),
-        'pass'  => array(
-            'value' => $request->getParam('pass'),
-            'rules' => 'required|password',
-            'fail'  => 'Invalid password: minimum 6 characters, with numbers, small and capital letters.',
-            'info'  => 'Password is valid'  
-        )
-    );
-    $app->call('validator')->validateAll($rules); // Calculate validation
-    $result = $app->call('validator')->ok(); // Returns true or false
-    $messages = $app->call('validator')->getMessages(); // Returns validation messages
+    $validator = $app->call('validator');
+    $validator->addRuleItem(new RuleItem(
+        'email', // the item name; used to identify validation messages
+        $request->getParam('email'), // the value to be validated
+        'required|email', // the validation filters
+        'Email is valid', // Give the success message
+        'Invalid email address' // Give the fail message
+    ));
+    $validator->validate(); // Calculate validation
+    $result = $validator->ok(); // Returns true or false
+    $messages = $validator->getMessages(); // Returns validation messages as array
 ```
 
 ## Security Service
