@@ -1,5 +1,12 @@
 # Structures
 
+1. [Table](#table-structure)
+2. [File](#file-structure) (Image and Stream)
+3. [HTTP](#http-structure) (Request and Response)
+4. [Entity](#entity-structure) - to be extended as your model
+5. [HtmlDoc](#htmldoc-structure) - uses PHP DOM to manage HTML
+6. [URL](#url-structure) - parses and validates URLs
+
 # Table structure
 *Note: database table inherits methods from this class*  
 Example:
