@@ -24,13 +24,21 @@
         
     // Tell we need the application DIC
     use Duality\App;
+    use Duality\Structure\Http\Request;
       
     // Create a new application by giving the application directory
     // All relative paths are based on this application directory
     $app = new App(dirname(__FILE__), $config);
 
     // Get HTTP server service
-    $server = $app->call('server'); 
+    $server = $app->call('server');
+
+    // Validate HTTP request
+    $request = $server->getRequestFromGlobals($_SERVER, $_REQUEST);
+    if (!$request) die('HTTP request not found!');
+
+    // Set request
+    $server->setRequest($request);
 
     // Define default route
     $server->setHome(function(&$req, &$res) {
