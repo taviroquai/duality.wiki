@@ -166,6 +166,7 @@ $server->setHome('\MyController@index');
 $server->listen();
 ```
 
+## Template
 ```html
 <!DOCTYPE html>
 <html xmlns:phptal="http://phptal.org/ns/phptal">
