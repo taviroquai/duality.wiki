@@ -9,7 +9,7 @@ Of course, requests per second are relative to machine conditions.
 1. Load template engine using composer autoload
 2. Configure cache path (when possible) and templates path
 3. Render the template with 1 data variable
-4. ab -n 500 -c 20 http://localhost/ (3 requests, considered the median value)
+4. ab -n 500 -c 20 http://localhost/test (3 requests, considered the median value)
 
 ## Objects of study
 1. PLAIN TEXT: ~423 req/sec  
@@ -31,7 +31,7 @@ ini_set('display_errors', true);
 $config = array(
     'server' => array(
         'hostname' => 'localhost',
-        'url' => '/teste2'
+        'url' => '/test'
     )
 );
 
