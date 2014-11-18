@@ -5,7 +5,7 @@ Duality does not impose a template engine.
 An experience have been made with some popular templates engines and here are the performance results.  
 Of course, requests per second are relative to hardware
 
-## Parameters
+## Operations and Parameters
 1. Load template engine using composer autoload
 2. Configure cache (when possible) and templates path
 3. Render a template with 1 data variable
