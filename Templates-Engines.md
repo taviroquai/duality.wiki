@@ -7,8 +7,8 @@ Of course, requests per second are relative to hardware
 
 ## Operations and Parameters
 1. Load template engine using composer autoload
-2. Configure cache (when possible) and templates path
-3. Render a template with 1 data variable
+2. Configure cache path (when possible) and templates path
+3. Render the template with 1 data variable
 4. ab -n 500 -c 20 http://localhost/
 
 ## Objects of study
