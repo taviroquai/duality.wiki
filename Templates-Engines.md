@@ -12,7 +12,7 @@ Of course, requests per second are relative to machine conditions.
 4. ab -n 500 -c 20 http://localhost/ (3 requests, considered the median value)
 
 ## Objects of study
-1. PLAIN TEXT: ~435 req/sec  
+1. PLAIN TEXT: ~423 req/sec  
 2. DOM Document: ~380 req/sec
 3. PHPTAL: ~349 req/sec
 4. DWOO: ~328 req/sec
@@ -108,7 +108,17 @@ class MyController extends \Duality\Service\Controller\Base
     public function index($req, $res)
     {
         // TEST RAW TEXT ~435 req/sec
-        // $res->setContent('Text');
+        // $res->setContent('<!DOCTYPE html>
+<html xmlns:phptal="http://phptal.org/ns/phptal">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    </head>
+    <body>
+        <div tal:content="content"></div>
+    </body>
+</html>');
         
         // TEST LOAD FILE ~435 req/sec
         // $res->setContent(file_get_contents('theme/index.html'));
