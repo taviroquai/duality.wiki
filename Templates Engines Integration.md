@@ -1,4 +1,4 @@
-# Templates Engines
+# Templates Engines Integration
 
 Duality does not impose a template engine.
 
