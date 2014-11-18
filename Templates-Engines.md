@@ -3,7 +3,7 @@
 Duality does not impose a template engine.
 
 An experience have been made with some popular templates engines and here are the performance results.  
-Of course, requests per second are relative to hardware and cpu/network conditions.
+Of course, requests per second are relative to machine conditions.
 
 ## Operations and Parameters
 1. Load template engine using composer autoload
