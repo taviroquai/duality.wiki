@@ -108,7 +108,8 @@ class MyController extends \Duality\Service\Controller\Base
     public function index($req, $res)
     {
         // TEST RAW TEXT ~435 req/sec
-        // $res->setContent('<!DOCTYPE html>
+        /*
+        $res->setContent('<!DOCTYPE html>
 <html xmlns:phptal="http://phptal.org/ns/phptal">
     <head>
         <title>TODO supply a title</title>
@@ -119,7 +120,7 @@ class MyController extends \Duality\Service\Controller\Base
         <div tal:content="content"></div>
     </body>
 </html>');
-        
+         */        
         // TEST LOAD FILE ~435 req/sec
         // $res->setContent(file_get_contents('theme/index.html'));
         
