@@ -3,6 +3,7 @@
 Duality does not impose a template engine.
 
 An experience have been made with some popular templates engines and here are the performance results.  
+This test does not have the purpose to measure template engine performance.
 Of course, requests per second are relative to machine conditions.
 
 ## Operations and Parameters
