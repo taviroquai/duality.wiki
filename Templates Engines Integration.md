@@ -147,21 +147,21 @@ class MyController extends \Duality\Service\Controller\Base
         // TEST DWOO ~328 req/sec
         /*
         $dwoo = $this->app->call('dwoo');
-        $data = array('content' => 'Hello PHPTAL');
+        $data = array('content' => 'Hello Dwoo');
         $res->setContent($dwoo->get('index.html', $data));
         */
 
         // TEST PLATES ~324 req/sec
         /*
         $plates = $this->app->call('plates');
-        $data = array('content' => 'Hello PHPTAL');
+        $data = array('content' => 'Hello Plates');
         $res->setContent($plates->render('index', $data));
         */
 
         // TEST MUSTACHE ~315 req/sec
         /*
         $m = $this->app->call('mustache');
-        $data = array('content' => 'Hello PHPTAL');
+        $data = array('content' => 'Hello Mustache');
         $res->setContent($m->render('index', $data));
         */
 
