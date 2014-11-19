@@ -9,7 +9,7 @@
 7. [Logger](#logger-service) service - based on file stream
 8. [Mail](#mailer-service) service - PHPMailer
 9. [Paginator](#paginator-service) service - easy to deal with page numbers and page urls
-10. [SSH](#ssh-service) service - easy to run commands on remote machines
+10. [remote](#remote-service) service - easy to run commands on remote machines
 11. [HTTP Server](#http-server-service) service - easy to deal with URI routes and HTTP request/responses
 12. [Session](#session-service) service - Native and Array
 13. [Validation](#validation-service) service - easy to deal with custom input validation
@@ -28,7 +28,7 @@ $app->getAuth();
 $app->getCache();
 $app->getMailer();
 $app->getPaginator();
-$app->getSSH();
+$app->getRemote();
 $app->getServer();
 $app->getLocale();
 $app->getCmd();
@@ -173,11 +173,11 @@ Example:
     $pager->getPageLink($pageNumber); // Creates a page url
 ```
 
-## SSH Service
+## Remote Service
 *Note: dependes on ssh2 extension*  
 Example:
 ```php
-    $remote = $app->call('ssh');
+    $remote = $app->call('remote');
     try {
         $remote->connect($host, $user, $pass);
         $remote->execute('ls');
