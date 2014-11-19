@@ -9,7 +9,7 @@
 7. [Logger](#logger-service) service - based on file stream
 8. [Mail](#mailer-service) service - PHPMailer
 9. [Paginator](#paginator-service) service - easy to deal with page numbers and page urls
-10. [remote](#remote-service) service - easy to run commands on remote machines
+10. [Remote](#remote-service) service - easy to run commands on remote machines
 11. [HTTP Server](#http-server-service) service - easy to deal with URI routes and HTTP request/responses
 12. [Session](#session-service) service - Native and Array
 13. [Validation](#validation-service) service - easy to deal with custom input validation
