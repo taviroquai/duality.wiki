@@ -29,19 +29,12 @@ Of course, requests per second are relative to machine conditions.
 error_reporting(E_ALL);
 ini_set('display_errors', true);
 
-$config = array(
-    'server' => array(
-        'hostname' => 'localhost',
-        'url' => '/test'
-    )
-);
-
 require_once 'vendor/autoload.php';
 
 use \Duality\App;
 use \Duality\Structure\Http\Request;
 
-$app = new App(dirname(__FILE__), $config);
+$app = new App(dirname(__FILE__));
 
 /**
  * Register PHPTAL
