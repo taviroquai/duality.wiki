@@ -12,12 +12,7 @@
 ```php
     // Include local configuration
     // Optional: $config = include('config/app.php');
-    $config = array(
-    'server' => array(
-            'url' => '/duality-demo',
-            'hostname' => 'localhost'
-        )
-    );
+    $config = array();
         
     // Load dependencies
     require_once './vendor/autoload.php';
@@ -96,12 +91,6 @@
 
     // Define local configuration
     return array(
-
-    // HTTP Server
-    'server' => array(
-        'url' => '/duality-demo',
-        'hostname' => 'localhost'
-    ),
 
     // Localization configuration
     'locale' => array(
